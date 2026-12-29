@@ -1,0 +1,7 @@
+.{
+    .name = .raytracing,
+    .version = "0.0.1",
+    .minimum_zig_version = "0.18.0-dev.1151+8dfb7a7cc",
+    .paths = .{""},
+    .fingerprint = 0x55933e102360323e,
+}
