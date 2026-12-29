@@ -1,11 +1,14 @@
 const std = @import("std");
 
+const rt = @import("raytracing");
+const color = rt.color;
+
 const PpmOptions = struct {
     width: u16 = 256,
     height: u16 = 256,
 };
 
-/// Writes the PPM image and then flushes the writer.
+/// Writes the PPM image.
 ///
 /// See <https://en.wikipedia.org/wiki/Netpbm#PPM_example>.
 fn writePpm(
@@ -21,25 +24,27 @@ fn writePpm(
     try w.print("255\n", .{});
 
     // data
-    const max_x: f32 = @floatFromInt(opts.width - 1);
-    const max_y: f32 = @floatFromInt(opts.height - 1);
+    const max_x: f64 = @floatFromInt(opts.width - 1);
+    const max_y: f64 = @floatFromInt(opts.height - 1);
 
-    const scanelines = progress.start("scanlines", opts.height);
-    defer scanelines.end();
+    const scanlines = progress.start("scanlines", opts.height);
+    defer scanlines.end();
 
     for (0..opts.height) |row| {
-        const y: f32 = @floatFromInt(row);
+        const y: f64 = @floatFromInt(row);
         for (0..opts.width) |col| {
-            const x: f32 = @floatFromInt(col);
+            const x: f64 = @floatFromInt(col);
 
-            const r: u8 = @intFromFloat((x / max_x) * 255.999);
-            const g: u8 = @intFromFloat((y / max_y) * 255.999);
-            const b: u8 = 0;
+            const pixel_color: color.Color = .{
+                x / max_x,
+                y / max_y,
+                0,
+            };
 
-            try w.print("{d:>3} {d:>3} {d:>3}\n", .{ r, g, b });
+            try color.writeColor(w, pixel_color);
         }
 
-        scanelines.completeOne();
+        scanlines.completeOne();
     }
 }
 

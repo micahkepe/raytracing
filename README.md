@@ -1,0 +1,3 @@
+# `raytracing`
+
+Raytracing in Zig.
